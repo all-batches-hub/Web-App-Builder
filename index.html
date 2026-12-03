@@ -4,17 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Build Apps. Look Premium.</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      --bg: #040812;
-      --card: #0a1222;
-      --card-inner: #060c18;
-      --border: #17253d;
-      --neon: #38bdf8;
+      --bg: #030711;
+      --surface: #081020;
+      --surface-2: #050b16;
+      --line: #15243e;
+      --cyan: #38bdf8;
       --blue: #2563eb;
       --text: #f8fafc;
-      --muted: #8fa1bc;
+      --muted: #8b9bb7;
     }
 
     * {
@@ -26,113 +25,102 @@
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18), transparent 36%),
-        radial-gradient(circle at 15% 55%, rgba(37, 99, 235, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22), transparent 38%),
+        radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.12), transparent 45%),
         var(--bg);
       color: var(--text);
-      padding: 28px 14px 36px;
+      padding: 26px 14px 36px;
       display: flex;
       justify-content: center;
     }
 
-    .container {
+    .wrap {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    .hero {
-      text-align: center;
-    }
+    .top { text-align: center; }
 
-    .pill {
+    .badge {
       display: inline-block;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--neon);
+      color: var(--cyan);
       background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
       margin-bottom: 12px;
     }
 
     h1 {
       margin: 0 0 8px;
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       line-height: 1.15;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.4px;
     }
 
     h1 span {
-      color: var(--neon);
+      color: var(--cyan);
       text-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
     }
 
-    .hero p {
+    .top p {
       margin: 0 auto;
-      max-width: 380px;
-      font-size: 0.82rem;
-      line-height: 1.5;
+      max-width: 360px;
+      font-size: 0.8rem;
+      line-height: 1.48;
       color: var(--muted);
     }
 
-    .card {
-      background: linear-gradient(180deg, rgba(13, 23, 43, 0.96), rgba(8, 15, 29, 0.98));
-      border: 1px solid var(--border);
+    .box {
+      background: linear-gradient(180deg, rgba(11, 21, 40, 0.96), rgba(6, 12, 24, 0.98));
+      border: 1px solid var(--line);
       border-radius: 16px;
       padding: 18px;
       box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.55),
-        0 0 20px rgba(56, 189, 248, 0.06);
+        0 14px 34px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(56, 189, 248, 0.07);
     }
 
-    .card-title {
-      margin: 0 0 3px;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
+    .box-title { margin: 0 0 3px; font-size: 1.02rem; font-weight: 700; }
+    .box-sub { margin: 0 0 15px; font-size: 0.75rem; color: var(--muted); }
 
-    .card-sub {
-      margin: 0 0 16px;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .preview-box {
-      background: var(--card-inner);
-      border: 1px solid #152238;
+    .preview-panel {
+      background: var(--surface-2);
+      border: 1px solid #132037;
       border-radius: 14px;
-      padding: 18px 12px;
+      padding: 18px 12px 12px;
       margin-bottom: 14px;
+      text-align: center;
     }
 
     .phone {
-      width: 175px;
+      width: 172px;
       margin: 0 auto;
-      background: #091120;
-      border: 2px solid #233554;
+      background: #08101f;
+      border: 2px solid #223554;
       border-radius: 22px;
       padding: 10px 12px 18px;
-      text-align: center;
       box-shadow: 0 0 24px rgba(56, 189, 248, 0.14);
     }
 
-    .notch {
-      width: 52px;
+    .speaker {
+      width: 50px;
       height: 5px;
       border-radius: 999px;
-      background: #1d2d48;
+      background: #1b2a44;
       margin: 0 auto 14px;
     }
 
-    .logo-wrap {
+    .icon-box {
       width: 48px;
       height: 48px;
       margin: 0 auto 8px;
@@ -141,80 +129,32 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
       font-size: 1.2rem;
+      font-weight: 800;
       color: #fff;
       overflow: hidden;
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
     }
 
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
+    .icon-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .p-title { font-size: 0.82rem; font-weight: 700; color: #fff; word-break: break-word; }
+    .p-sub { font-size: 0.66rem; color: var(--muted); margin-top: 2px; }
+    .p-link { font-size: 0.64rem; color: var(--cyan); margin-top: 6px; word-break: break-all; }
+    .preview-note { margin-top: 10px; font-size: 0.67rem; color: var(--muted); }
 
-    .p-name {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #fff;
-      word-break: break-word;
-    }
-
-    .p-pkg {
-      font-size: 0.66rem;
-      color: var(--muted);
-      margin-top: 2px;
-      word-break: break-all;
-    }
-
-    .p-url {
-      font-size: 0.64rem;
-      color: var(--neon);
-      margin-top: 5px;
-      word-break: break-all;
-    }
-
-    .preview-caption {
-      text-align: center;
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    .includes-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 8px;
-    }
-
-    .includes-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .include-row {
-      background: var(--card-inner);
-      border: 1px solid #142035;
+    .sec-label { font-size: 0.75rem; font-weight: 600; color: #cbd5e1; margin-bottom: 8px; }
+    .inc-list { display: flex; flex-direction: column; gap: 7px; }
+    .inc-item {
+      background: var(--surface-2);
+      border: 1px solid #121e34;
       border-radius: 8px;
       padding: 8px 11px;
       font-size: 0.74rem;
       color: #cbd5e1;
     }
+    .inc-item b { color: var(--cyan); margin-right: 6px; }
 
-    .include-row span {
-      color: var(--neon);
-      margin-right: 6px;
-      font-weight: 700;
-    }
-
-    .field {
-      margin-bottom: 13px;
-    }
-
+    .field { margin-bottom: 13px; }
     .field label {
       display: block;
       font-size: 0.75rem;
@@ -227,8 +167,8 @@
     .field input[type="url"],
     .field select {
       width: 100%;
-      background: var(--card-inner);
-      border: 1px solid #182742;
+      background: var(--surface-2);
+      border: 1px solid #162540;
       border-radius: 8px;
       padding: 10px 11px;
       font-size: 0.8rem;
@@ -239,69 +179,44 @@
 
     .field input:focus,
     .field select:focus {
-      border-color: var(--neon);
+      border-color: var(--cyan);
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
     }
 
     .field input[type="file"] {
       width: 100%;
-      background: var(--card-inner);
-      border: 1px solid #182742;
+      background: var(--surface-2);
+      border: 1px solid #162540;
       border-radius: 8px;
       padding: 7px;
       font-size: 0.74rem;
       color: var(--muted);
     }
 
-    .hint {
-      font-size: 0.66rem;
-      color: #6f82a1;
-      margin-top: 4px;
-      line-height: 1.35;
-    }
+    .small-help { font-size: 0.65rem; color: #6b7e9d; margin-top: 4px; line-height: 1.35; }
 
-    .opt-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .opt-item {
-      background: var(--card-inner);
-      border: 1px solid #16243d;
+    .checks { display: flex; flex-direction: column; gap: 8px; }
+    .check-row {
+      background: var(--surface-2);
+      border: 1px solid #14223b;
       border-radius: 8px;
       padding: 9px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      transition: border-color 0.2s;
     }
+    .check-row span { font-size: 0.76rem; color: #dbeafe; }
+    .check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: #3b82f6; cursor: pointer; }
 
-    .opt-item:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-
-    .opt-item span {
-      font-size: 0.76rem;
-      color: #dbeafe;
-    }
-
-    .opt-item input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
-      accent-color: #3b82f6;
-      cursor: pointer;
-    }
-
-    .build-btn {
+    .cta {
       width: 100%;
       margin-top: 6px;
       padding: 12px 14px;
       border: none;
       border-radius: 9px;
       background: linear-gradient(90deg, #2563eb, #38bdf8);
-      color: #ffffff;
+      color: #fff;
       font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.5px;
@@ -311,103 +226,93 @@
       transition: transform 0.15s, box-shadow 0.2s;
     }
 
-    .build-btn:hover {
+    .cta:hover {
       transform: translateY(-1px);
       box-shadow: 0 0 28px rgba(56, 189, 248, 0.65);
     }
 
-    .footer-note {
-      margin-top: 8px;
-      font-size: 0.66rem;
-      color: #7c90b0;
-      line-height: 1.4;
-    }
-
-    .msg {
+    .disclaimer { margin-top: 8px; font-size: 0.66rem; color: #778aa8; line-height: 1.4; }
+    .result {
       margin-top: 10px;
-      padding: 9px 10px;
+      padding: 9px 11px;
       border-radius: 8px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       color: #bae6fd;
       font-size: 0.72rem;
       display: none;
+      white-space: pre-line;
     }
-
-    .copyright {
-      text-align: center;
-      font-size: 0.68rem;
-      color: #64748b;
-      margin-top: 4px;
-    }
+    .result a { color: var(--cyan); }
+    .foot { text-align: center; font-size: 0.68rem; color: #64748b; margin-top: 2px; }
   </style>
 </head>
 <body>
-  <main class="container">
-    <section class="hero">
-      <div class="pill">✦ Your Website. Your Android App.</div>
+  <main class="wrap">
+    <header class="top">
+      <div class="badge">✦ Your Website. Your Android App.</div>
       <h1>Build Apps. <span>Look Premium.</span></h1>
       <p>Turn your website into an Android app with custom branding, app settings and a clean, responsive build workspace.</p>
-    </section>
+    </header>
 
-    <section class="card">
-      <h2 class="card-title">Live App Preview</h2>
-      <p class="card-sub">A quick visual preview of your app identity.</p>
+    <section class="box">
+      <h2 class="box-title">Live App Preview</h2>
+      <p class="box-sub">A quick visual preview of your app identity.</p>
 
-      <div class="preview-box">
+      <div class="preview-panel">
         <div class="phone">
-          <div class="notch"></div>
-          <div class="logo-wrap">
-            <img id="logoImg" alt="App Logo" />
-            <span id="logoLetter">W</span>
+          <div class="speaker"></div>
+          <div class="icon-box">
+            <img id="prevImg" alt="App Logo" />
+            <span id="prevLetter">W</span>
           </div>
-          <div class="p-name" id="prevName">Your App Name</div>
-          <div class="p-pkg" id="prevPkg">com.example.myapp</div>
-          <div class="p-url" id="prevUrl">https://example.com</div>
+          <div class="p-title" id="prevName">Your App Name</div>
+          <div class="p-sub">Android WebView</div>
+          <div class="p-link" id="prevUrl">your-website.com</div>
         </div>
-        <div class="preview-caption">Preview updates as you enter your details.</div>
+        <div class="preview-note">Preview updates as you enter your details.</div>
       </div>
 
-      <div class="includes-label">Build Includes</div>
-      <div class="includes-list">
-        <div class="include-row"><span>✓</span> Website WebView wrapper</div>
-        <div class="include-row"><span>✓</span> Custom app name and package ID</div>
-        <div class="include-row"><span>✓</span> Version and orientation settings</div>
-        <div class="include-row"><span>✓</span> Ready-to-compile project bundle</div>
+      <div class="sec-label">Build Includes</div>
+      <div class="inc-list">
+        <div class="inc-item"><b>✓</b> Website WebView wrapper</div>
+        <div class="inc-item"><b>✓</b> Custom app name and package ID</div>
+        <div class="inc-item"><b>✓</b> Version and orientation settings</div>
+        <div class="inc-item"><b>✓</b> APK download when build succeeds</div>
       </div>
     </section>
 
-    <section class="card">
-      <h2 class="card-title">Configure Your App</h2>
-      <p class="card-sub">Enter your website details and customize your Android app.</p>
+    <section class="box">
+      <h2 class="box-title">Configure Your App</h2>
+      <p class="box-sub">Enter your website details and customize your Android app.</p>
 
-      <form id="appForm">
+      <form id="builderForm">
         <div class="field">
           <label for="websiteUrl">Website URL *</label>
-          <input type="url" id="websiteUrl" value="https://example.com" placeholder="https://example.com" required />
-          <div class="hint">Use a valid HTTPS website for the best result.</div>
+          <input type="url" id="websiteUrl" placeholder="https://example.com" required />
+          <div class="small-help">Use a valid HTTPS website for the best result.</div>
         </div>
 
         <div class="field">
           <label for="appName">App Name *</label>
-          <input type="text" id="appName" value="My Awesome App" placeholder="My Awesome App" required />
+          <input type="text" id="appName" placeholder="My Awesome App" required />
         </div>
 
         <div class="field">
           <label for="appVersion">App Version</label>
-          <input type="text" id="appVersion" value="1.0.0" placeholder="1.0.0" />
+          <input type="text" id="appVersion" value="1.0.0" />
         </div>
 
         <div class="field">
           <label for="packageId">Package ID</label>
-          <input type="text" id="packageId" value="com.example.myapp" placeholder="com.example.myapp" />
-          <div class="hint">Example: com.company.myapp — must be unique on Android.</div>
+          <input type="text" id="packageId" value="com.example.myapp" />
+          <div class="small-help">Example: com.company.myapp — must be unique on Android.</div>
         </div>
 
         <div class="field">
-          <label for="appLogo">App Logo</label>
+          <label for="appLogo">App Logo *</label>
           <input type="file" id="appLogo" accept="image/png,image/jpeg,image/webp" />
-          <div class="hint">PNG/JPG/WEBP, square image recommended, maximum 200 KB.</div>
+          <div class="small-help">PNG/JPG/WEBP, square image recommended, maximum 200 KB.</div>
         </div>
 
         <div class="field">
@@ -431,114 +336,117 @@
 
         <div class="field">
           <label>Additional Options</label>
-          <div class="opt-list">
-            <label class="opt-item">
+          <div class="checks">
+            <label class="check-row">
               <span>Open external links</span>
               <input type="checkbox" id="optExternal" checked />
             </label>
-            <label class="opt-item">
+            <label class="check-row">
               <span>Pull to refresh</span>
               <input type="checkbox" id="optRefresh" checked />
             </label>
-            <label class="opt-item">
+            <label class="check-row">
               <span>Loading indicator</span>
               <input type="checkbox" id="optLoader" checked />
             </label>
-            <label class="opt-item">
+            <label class="check-row">
               <span>Fullscreen mode</span>
               <input type="checkbox" id="optFullscreen" />
             </label>
           </div>
         </div>
 
-        <button type="submit" class="build-btn">⚡ BUILD ANDROID APK</button>
-        <div class="footer-note">
-          Static browser build generates your configured WebView project package. Only convert websites you own or have permission to package.
+        <button type="submit" class="cta">⚡ BUILD ANDROID APK</button>
+        <div class="disclaimer">
+          Build time depends on server capacity. Only convert websites you own or have permission to package.
         </div>
-        <div id="statusMsg" class="msg"></div>
+        <div id="resultMsg" class="result"></div>
       </form>
     </section>
 
-    <div class="copyright">© 2026 Web-To-APK Studio. All rights reserved.</div>
+    <footer class="foot">© 2026 Web-To-APK Studio. All rights reserved.</footer>
   </main>
 
   <script>
+    // Agar aapke paas apna backend endpoint (e.g. Cloudflare Worker / server) hai jo GitHub Actions trigger kare,
+    // to yahan URL daalein. Bina backend ke pure static HTML se direct .apk build nahi hota.
+    const BUILD_ENDPOINT = "";
+
     const $ = (id) => document.getElementById(id);
-    let logoFile = null;
 
     $("appName").addEventListener("input", (e) => {
-      const text = e.target.value.trim() || "Your App Name";
-      $("prevName").textContent = text;
-      if (!logoFile) {
-        $("logoLetter").textContent = text.charAt(0).toUpperCase() || "W";
+      const val = e.target.value.trim();
+      $("prevName").textContent = val || "Your App Name";
+      if (!$("prevImg").src) {
+        $("prevLetter").textContent = (val || "W").charAt(0).toUpperCase();
       }
     });
 
-    $("packageId").addEventListener("input", (e) => {
-      $("prevPkg").textContent = e.target.value.trim() || "com.example.myapp";
-    });
-
     $("websiteUrl").addEventListener("input", (e) => {
-      $("prevUrl").textContent = e.target.value.trim() || "https://example.com";
+      const val = e.target.value.trim();
+      $("prevUrl").textContent = val || "your-website.com";
     });
 
     $("appLogo").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      logoFile = file;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        $("logoImg").src = ev.target.result;
-        $("logoImg").style.display = "block";
-        $("logoLetter").style.display = "none";
+        $("prevImg").src = ev.target.result;
+        $("prevImg").style.display = "block";
+        $("prevLetter").style.display = "none";
       };
       reader.readAsDataURL(file);
     });
 
-    $("appForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = ($("appName").value || "My Awesome App").trim();
-      const version = ($("appVersion").value || "1.0.0").trim();
-      const pkg = ($("packageId").value || "com.example.myapp").trim().toLowerCase();
-      const url = ($("websiteUrl").value || "https://example.com").trim();
-      const orientation = $("orientation").value;
-      const statusTheme = $("statusTheme").value;
+    function showResult(html) {
+      const el = $("resultMsg");
+      el.style.display = "block";
+      el.innerHTML = html;
+    }
 
-      const config = {
-        appName: name,
-        versionName: version,
-        packageId: pkg,
-        websiteUrl: url,
-        orientation,
-        statusBarTheme: statusTheme,
-        options: {
-          openExternalLinks: $("optExternal").checked,
-          pullToRefresh: $("optRefresh").checked,
-          loadingIndicator: $("optLoader").checked,
-          fullscreenMode: $("optFullscreen").checked
-        }
+    $("builderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        websiteUrl: ($("websiteUrl").value || "").trim(),
+        appName: ($("appName").value || "My Awesome App").trim(),
+        appVersion: ($("appVersion").value || "1.0.0").trim(),
+        packageId: ($("packageId").value || "com.example.myapp").trim().toLowerCase(),
+        orientation: $("orientation").value,
+        statusBarTheme: $("statusTheme").value,
+        openExternalLinks: $("optExternal").checked,
+        pullToRefresh: $("optRefresh").checked,
+        loadingIndicator: $("optLoader").checked,
+        fullscreenMode: $("optFullscreen").checked
       };
 
-      const zip = new JSZip();
-      zip.file("app-config.json", JSON.stringify(config, null, 2));
-
-      if (logoFile) {
-        const buffer = await logoFile.arrayBuffer();
-        const ext = (logoFile.name.split(".").pop() || "png").toLowerCase();
-        zip.file(`assets/logo.${ext}`, buffer);
+      if (!BUILD_ENDPOINT) {
+        showResult(
+          "Static GitHub Pages par build server connected nahi hai, isliye seedha .apk yahan se generate nahi ho sakti.\n" +
+          "Asli .apk banwane ke liye repo mein .github/workflows/build-apk.yml rakhein aur BUILD_ENDPOINT (ya Actions) se build chalayein."
+        );
+        return;
       }
 
-      const blob = await zip.generateAsync({ type: "blob" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `${name.replace(/[^a-z0-9_-]/gi, "_")}_config.zip`;
-      link.click();
-
-      const msg = $("statusMsg");
-      msg.style.display = "block";
-      msg.textContent = `Configuration package "${link.download}" downloaded for ${name} (${version}).`;
+      showResult("APK build request bheji ja rahi hai...");
+      try {
+        const res = await fetch(BUILD_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.apkUrl) {
+          showResult(`APK ready: <a href="${data.apkUrl}" target="_blank" rel="noopener">Download APK</a>`);
+        } else {
+          showResult(data.message || "Build start ho gaya hai.");
+        }
+      } catch (err) {
+        showResult("Build request fail hui: " + err.message);
+      }
     });
   </script>
 </body>
-  </html>
-  
+                </html>
+                

@@ -6,31 +6,23 @@ on:
       app_name:
         description: "Application Name"
         required: true
-        default: "Mera Web App"
+        default: "My Awesome App"
       package_name:
         description: "Android Package Name"
         required: true
-        default: "com.example.merawebapp"
+        default: "com.example.myapp"
       website_url:
         description: "Target Website URL"
         required: true
         default: "https://example.com"
+      version_name:
+        description: "Version Name"
+        required: true
+        default: "1.0.0"
       orientation:
         description: "Screen Orientation"
         required: true
         default: "portrait"
-      js_enabled:
-        description: "Enable JavaScript"
-        required: true
-        default: "true"
-      dom_storage:
-        description: "Enable DOM Storage"
-        required: true
-        default: "true"
-      back_nav:
-        description: "Enable Back Navigation"
-        required: true
-        default: "true"
 
 permissions:
   contents: write
@@ -52,7 +44,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Create Android WebView Project
+      - name: Build Android WebView APK
         run: |
           mkdir -p android-builder
           cd android-builder
@@ -60,12 +52,9 @@ jobs:
           PKG="${{ inputs.package_name }}"
           APP_NAME="${{ inputs.app_name }}"
           WEB_URL="${{ inputs.website_url }}"
+          VER_NAME="${{ inputs.version_name }}"
           ORIENT="${{ inputs.orientation }}"
-          JS="${{ inputs.js_enabled }}"
-          DOM="${{ inputs.dom_storage }}"
-          BACK="${{ inputs.back_nav }}"
 
-          # Sanitize inputs for safe file generation
           SAFE_APP_NAME=$(printf '%s' "$APP_NAME" | sed 's/["&<>]//g')
           SAFE_URL=$(printf '%s' "$WEB_URL" | sed 's/["\\]//g')
           PKG_PATH=$(printf '%s' "$PKG" | tr '.' '/')
@@ -98,7 +87,7 @@ jobs:
                   minSdk 21
                   targetSdk 34
                   versionCode 1
-                  versionName "1.0"
+                  versionName "$VER_NAME"
               }
 
               buildTypes {
@@ -153,20 +142,6 @@ jobs:
           </manifest>
           EOF
 
-          if [ "$BACK" = "true" ]; then
-            BACK_METHOD='
-              @Override
-              public void onBackPressed() {
-                  if (webView != null && webView.canGoBack()) {
-                      webView.goBack();
-                  } else {
-                      super.onBackPressed();
-                  }
-              }'
-          else
-            BACK_METHOD=''
-          fi
-
           cat <<EOF > "app/src/main/java/$PKG_PATH/MainActivity.java"
           package $PKG;
 
@@ -186,30 +161,38 @@ jobs:
                   setContentView(webView);
 
                   WebSettings settings = webView.getSettings();
-                  settings.setJavaScriptEnabled($JS);
-                  settings.setDomStorageEnabled($DOM);
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
 
                   webView.setWebViewClient(new WebViewClient());
                   webView.loadUrl("$SAFE_URL");
               }
-              $BACK_METHOD
+
+              @Override
+              public void onBackPressed() {
+                  if (webView != null && webView.canGoBack()) {
+                      webView.goBack();
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
           }
           EOF
 
           gradle wrapper --gradle-version 8.4 --distribution-type all
           ./gradlew assembleDebug
 
-      - name: Prepare APK artifact
+      - name: Copy APK
         run: |
           SAFE_SLUG=$(printf '%s' "${{ inputs.app_name }}" | tr -cs 'A-Za-z0-9_-' '_')
           mkdir -p dist
           cp android-builder/app/build/outputs/apk/debug/app-debug.apk "dist/${SAFE_SLUG}.apk"
 
-      - name: Upload APK to GitHub Release
+      - name: Upload APK to Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: "build-${{ github.run_id }}-${{ github.run_attempt }}"
           name: "${{ inputs.app_name }} (Run #${{ github.run_number }})"
-          body: "Generated for ${{ inputs.website_url }} (`${{ inputs.package_name }}`)"
+          body: "APK for ${{ inputs.website_url }} (`${{ inputs.package_name }}`)"
           files: dist/*.apk
           

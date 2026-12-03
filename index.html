@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Apps. Look Premium. | Web to APK</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #050811;
+      --card-bg: #0b1120;
+      --card-border: #1e293b;
+      --neon-cyan: #38bdf8;
+      --neon-blue: #2563eb;
+      --neon-purple: #818cf8;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    
+    body {
+      margin: 0;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 30px 15px;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.15), transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.1), transparent 40%);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Top Badge & Header */
+    header {
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--neon-cyan);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 8px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    h1 span {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+    }
+
+    .subtitle {
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Cards Setup */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    /* Live App Preview Phone Mockup */
+    .phone-mockup {
+      background: #020617;
+      border: 2px solid #1e293b;
+      border-radius: 24px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.08), inset 0 0 15px rgba(0,0,0,0.8);
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 60px;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 10px;
+      margin: 0 auto 18px;
+    }
+
+    .app-icon-preview {
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+      border-radius: 14px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+      object-fit: cover;
+    }
+
+    .app-name-preview {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .app-subtitle-preview {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .app-url-preview {
+      font-size: 0.7rem;
+      color: var(--neon-cyan);
+      margin-top: 6px;
+      word-break: break-all;
+    }
+
+    /* Feature Check Badges */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-item {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid #1e293b;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-item::before {
+      content: "✓";
+      color: var(--neon-cyan);
+      font-weight: bold;
+    }
+
+    /* Inputs & Form Elements */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    select {
+      width: 100%;
+      background: #060b17;
+      border: 1px solid #1e293b;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+    }
+
+    .file-input {
+      background: #060b17;
+      border: 1px dashed #334155;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .help-text {
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    /* Additional Checkboxes */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .option-card {
+      background: #060b17;
+      border: 1px solid #1e293b;
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .option-card label {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .option-card input[type="checkbox"] {
+      accent-color: var(--neon-cyan);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Glowing Action Button */
+    .btn-glow {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn-glow:hover {
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: #1e293b;
+      color: var(--text-main);
+      border: 1px solid #334155;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-secondary:hover { background: #334155; }
+
+    .status-output {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--neon-cyan);
+      background: rgba(6, 11, 23, 0.8);
+      border: 1px solid #1e293b;
+      padding: 10px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #475569;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header>
+      <div class="badge">✦ Your Website. Your Android App.</div>
+      <h1>Build Apps. <span>Look Premium.</span></h1>
+      <p class="subtitle">Turn your website into an Android app with custom branding, app settings and a clean, responsive build workspace.</p>
+    </header>
+
+    <!-- Card 1: Live App Preview -->
+    <div class="card">
+      <div class="card-title">Live App Preview</div>
+      <div class="card-sub">A quick visual preview of your app identity.</div>
+
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <img id="previewIcon" class="app-icon-preview" src="" alt="W" style="display:none;" />
+        <div id="previewIconText" class="app-icon-preview">W</div>
+        <div class="app-name-preview" id="prevName">Your App Name</div>
+        <div class="app-subtitle-preview">Android Web Wrapper</div>
+        <div class="app-url-preview" id="prevUrl">https://example.com</div>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">Website WebView wrapper</div>
+        <div class="feature-item">Custom app name and package ID</div>
+        <div class="feature-item">Version and orientation settings</div>
+        <div class="feature-item">APK generated via GitHub Cloud Actions</div>
+      </div>
+    </div>
+
+    <!-- Card 2: Configuration Form -->
+    <div class="card">
+      <div class="card-title">Configure Your App</div>
+      <div class="card-sub">Enter your website details and customize your Android app.</div>
+
+      <div class="form-group">
+        <label for="webUrl">Website URL *</label>
+        <input type="url" id="webUrl" value="https://example.com" placeholder="https://example.com" />
+        <div class="help-text">Use a valid HTTPS website for best results.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="appName">App Name *</label>
+        <input type="text" id="appName" value="My Awesome App" placeholder="My Awesome App" />
+      </div>
+
+      <div class="form-group">
+        <label for="appVersion">App Version</label>
+        <input type="text" id="appVersion" value="1.0.0" />
+      </div>
+
+      <div class="form-group">
+        <label for="pkgId">Package ID</label>
+        <input type="text" id="pkgId" value="com.example.myapp" />
+        <div class="help-text">Example: com.company.myapp — must be unique to Android.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="appLogo">App Logo</label>
+        <input type="file" id="appLogo" accept="image/*" class="file-input" />
+        <div class="help-text">PNG/JPG image recommended.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="orientation">Screen Orientation</label>
+        <select id="orientation">
+          <option value="portrait">Portrait</option>
+          <option value="landscape">Landscape</option>
+          <option value="unspecified">Auto Rotate</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Additional Options</label>
+        <div class="options-grid">
+          <div class="option-card">
+            <label for="optJs">Enable JavaScript</label>
+            <input type="checkbox" id="optJs" checked />
+          </div>
+          <div class="option-card">
+            <label for="optCache">DOM Storage / Cache</label>
+            <input type="checkbox" id="optCache" checked />
+          </div>
+          <div class="option-card">
+            <label for="optBack">Hardware Back Button</label>
+            <input type="checkbox" id="optBack" checked />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Cloud Build Settings -->
+    <div class="card">
+      <div class="card-title" style="color: var(--neon-cyan);">GitHub Cloud APK Build</div>
+      <div class="card-sub">GitHub Actions ke zariye direct APK build trigger karein.</div>
+
+      <div class="form-group">
+        <label for="ghOwner">GitHub Username</label>
+        <input type="text" id="ghOwner" placeholder="e.g. your-username" />
+      </div>
+
+      <div class="form-group">
+        <label for="ghRepo">Repository Name</label>
+        <input type="text" id="ghRepo" placeholder="e.g. web-to-apk" />
+      </div>
+
+      <div class="form-group">
+        <label for="ghToken">GitHub Personal Access Token</label>
+        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
+        <div class="help-text">Token permission: <code>Actions (Read and write)</code>.</div>
+      </div>
+
+      <button class="btn-glow" id="buildBtn">⚡ BUILD ANDROID APK</button>
+      <button class="btn-secondary" id="zipBtn">📦 DOWNLOAD SOURCE ZIP</button>
+
+      <div id="status" class="status-output">Ready for input.</div>
+    </div>
+
+    <footer>
+      © 2026 Web-To-APK Studio. All rights reserved.
+    </footer>
+
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // Live Preview Binding
+    $("appName").addEventListener("input", (e) => {
+      const val = e.target.value.trim() || "Your App Name";
+      $("prevName").textContent = val;
+      if (!$("appLogo").files[0]) {
+        $("previewIconText").textContent = val.charAt(0).toUpperCase();
+      }
+    });
+
+    $("webUrl").addEventListener("input", (e) => {
+      $("prevUrl").textContent = e.target.value.trim() || "https://example.com";
+    });
+
+    $("appLogo").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          $("previewIcon").src = event.target.result;
+          $("previewIcon").style.display = "block";
+          $("previewIconText").style.display = "none";
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Auto-fill saved repo info
+    $("ghOwner").value = localStorage.getItem("cfg_gh_owner") || "";
+    $("ghRepo").value = localStorage.getItem("cfg_gh_repo") || "";
+
+    // Source ZIP Download
+    $("zipBtn").addEventListener("click", async () => {
+      const appName = $("appName").value || "My Web App";
+      const pkg = $("pkgId").value || "com.example.myapp";
+      const url = $("webUrl").value || "https://example.com";
+      const orient = $("orientation").value;
+
+      const zip = new JSZip();
+      const pkgPath = pkg.replace(/\./g, "/");
+
+      const manifest = `<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="${appName}" android:usesCleartextTraffic="true">
+        <activity android:name=".MainActivity" android:screenOrientation="${orient}" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>`;
+
+      const java = `package ${pkg};
+import android.os.Bundle;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        WebView webView = new WebView(this);
+        setContentView(webView);
+        webView.getSettings().setJavaScriptEnabled(${$("optJs").checked});
+        webView.getSettings().setDomStorageEnabled(${$("optCache").checked});
+        webView.setWebViewClient(new WebViewClient());
+        webView.loadUrl("${url}");
+    }
+}`;
+
+      zip.file("app/src/main/AndroidManifest.xml", manifest);
+      zip.file(`app/src/main/java/${pkgPath}/MainActivity.java`, java);
+
+      const blob = await zip.generateAsync({ type: "blob" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${appName.replace(/\s+/g, "_")}_project.zip`;
+      a.click();
+
+      $("status").textContent = "ZIP file downloaded successfully!";
+    });
+
+    // GitHub Build Trigger
+    $("buildBtn").addEventListener("click", async () => {
+      const owner = $("ghOwner").value.trim();
+      const repo = $("ghRepo").value.trim();
+      const token = $("ghToken").value.trim();
+
+      if (!owner || !repo || !token) {
+        $("status").textContent = "Error: Please fill in GitHub Username, Repository Name, and Token.";
+        return;
+      }
+
+      localStorage.setItem("cfg_gh_owner", owner);
+      localStorage.setItem("cfg_gh_repo", repo);
+
+      $("status").textContent = "Initiating build on GitHub Actions...";
+
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/build-apk.yml/dispatches`,
+          {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              ref: "main",
+              inputs: {
+                app_name: $("appName").value,
+                package_name: $("pkgId").value,
+                website_url: $("webUrl").value,
+                orientation: $("orientation").value,
+                js_enabled: $("optJs").checked ? "true" : "false",
+                dom_storage: $("optCache").checked ? "true" : "false",
+                back_nav: $("optBack").checked ? "true" : "false"
+              }
+            })
+          }
+        );
+
+        if (res.status === 204) {
+          $("status").innerHTML = 
+            `🚀 Build triggered successfully!\n` +
+            `• Check progress: <a href="https://github.com/${owner}/${repo}/actions" target="_blank" style="color:var(--neon-cyan)">Actions Tab</a>\n` +
+            `• Download APK when done: <a href="https://github.com/${owner}/${repo}/releases" target="_blank" style="color:var(--neon-cyan)">Releases Tab</a>`;
+        } else {
+          const err = await res.text();
+          $("status").textContent = `Failed (HTTP ${res.status}):\n${err}`;
+        }
+      } catch (err) {
+        $("status").textContent = `Error: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
